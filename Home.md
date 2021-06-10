@@ -8,6 +8,7 @@ The gateway provides **two different methods** for bank transactions. One when t
 
 ### Initialize the gateway:
 
+* *:merchantID* and *:merchantKEY* values are provided by Simple Pay.
 * *:redirectURL* - The url, where the users will be redirected after the transactions
 * *:timeout* - Time interval (in minutes) till the transaction can be completed.
 * *:currency* - Transactions currency. Avaiable choices ['HUF', 'EUR', 'USD'].
