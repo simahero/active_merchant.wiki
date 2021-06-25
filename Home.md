@@ -65,14 +65,14 @@ The gateways provides these methods for making transactions
 
 ## Responses
 
-The response contains all the information about the transaction, in the reponses message. The responses are JSON strings wilth all the information about the transaction.
+The response contains all the information about the transaction, in the reponses message. The responses are Hashes wilth all the information about the transaction.
 ```ruby
 res.message
 ```
 
 On error the response message will contain the error message.
 
-If *:returnRequest* is set to true in the constructor, the responses message will contain an array.
+If *:returnRequest* is set to true in the constructor, the responses message will contain an array of 2 elements.
 
 * [0] element - request JSON
 * [1] element - response JSON / Errors
@@ -84,7 +84,9 @@ After a transaction is made with redirection, the redirected URL will contain pa
 Example
 
 https://sdk.simplepay.hu/back.php
+
 **?r**=eyJyIjowLCJ0Ijo5OTg0NDk0MiwiZSI6IlNVQ0NFU1MiLCJtIjoiUFVCTElDVEVTVEhVRiIsIm8iOiIxMDEwMTA1MTU2ODAyOTI0ODI2MDAifQ%3D%3D
+
 **&s**=El%2Fnvex9TjgjuORI63gEu5I5miGo4CS
 AD5lmEpKIxp7WuVRq6bBeh1QdyEvVGSsi
 
@@ -104,10 +106,10 @@ AD5lmEpKIxp7WuVRq6bBeh1QdyEvVGSsi
 
 The *Signature* is a base64 encoded SHA384 HASH.
 
-Use **utilbackref()** util method to get the values in a hash.
+Use **utilbackref()** util method to get the values decoded in a hash.
 
 ```ruby
-ActiveMerchant::Billing::SimplePayGateway.utilIPN(json, signature)
+ActiveMerchant::Billing::SimplePayGateway.utilbackref(url)
 ```
 
 ## IPN
@@ -124,7 +126,8 @@ Simple Pay will send you an HTTP POST request as an IPN. The allowed IP address 
 ActiveMerchant::Billing::SimplePayGateway.allowed_ip
 ```
 
-In the headers there will be a *Signature* key. Call the util method like utilIPN(requestbody, requestheader['Signature'])
+In the headers of the transactions, there will be a *Signature* key. Call the util method like utilIPN(requestbody, requestheader['Signature'])
+This method will handle to respond to the SimplePay as required.
 
 ## Methods
 
@@ -133,7 +136,7 @@ In the headers there will be a *Signature* key. Call the util method like utilIP
 After sucessfull call, the response message will contain a *:redirectURL*, where the customer should be redirected, to finish the transaction.
 
 In case of collecting the card data, transaction is possible without redirection.
-[See auto method](#auto)
+[See auto() method](#auto)
 
 **This is the least amount of information you will need to start a transaction.**
 **Later on they will be refered as # MANDATORY FIELDS...**
