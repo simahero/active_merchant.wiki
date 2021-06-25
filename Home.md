@@ -498,7 +498,7 @@ One click transaction methods, with card secret.
 ### **do()**
 
 * *:cardId* - transaction ID provided by SimplePay [For more information see](#backRef)
-* *:threeDS* - this field is mandatory for the do() method. [Explained here : do()](#do)
+* *:threeDS* - this field is mandatory for the do() method. [Explained here : auto()](#auto)
 
 ```ruby
 res = gateway.purchase({
@@ -507,7 +507,7 @@ res = gateway.purchase({
     :cardSecret => 'thesuperdupersecret',
     :threeDS => {
         :threeDSReqAuthMethod => '01', 
-        #:threeDSReqAuthType => 'CIT', this will always be CIT since, the customer is present
+        :threeDSReqAuthType => 'CIT', #this will always be CIT since, the customer is present
         :browser => {
             :accept => '',
             :agent => '',
